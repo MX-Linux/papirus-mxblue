@@ -1,0 +1,35 @@
+# PKGBUILD for building on the Open Build Service.
+#
+# This package is not in AUR and has no committed source tarball, so the OBS
+# tar_scm service packs the checkout into one. That tarball has a constant name
+# rather than a versioned one, so pkgver here is free to track debian/changelog
+# and a release does not require editing the OBS service as well.
+#
+# The repository-root PKGBUILD builds in-tree from an empty source array and
+# cannot work on OBS.
+
+# Maintainer: Dolphin Oracle <dolphinoracle@gmail.com>
+pkgname=papirus-mxblue
+pkgver=25.06.02mx25
+pkgrel=1
+pkgdesc="Papirus blue folders with tabs for MX"
+arch=('any')
+url="http://mxlinux.org"
+license=('CC-BY-NC-SA-4.0')
+depends=('papirus-icon-theme')
+source=("${pkgname}-source.tar")
+sha256sums=('SKIP')
+
+# tar_scm unpacks to <repository>-<versionformat>; both are fixed here.
+_srcdir="${pkgname}-source"
+md5sums=()
+PKGEXT='.pkg.tar.zst'
+
+package() {
+    cd "${srcdir}/${_srcdir}"
+
+    # Install icon themes. cp -r does not dereference, so the theme's internal
+    # symlinks are packaged as symlinks rather than duplicated as files.
+    install -dm755 "$pkgdir/usr/share/icons"
+    cp -r icons/* "$pkgdir/usr/share/icons/"
+}
